@@ -11,7 +11,19 @@ services:
       CLICKHOUSE_PASSWORD_FILE: /run/secrets/CLICKHOUSE_MAIN_PASSWORD
       CLICKHOUSE_USER: '${CLICKHOUSE_MAIN_USER:?must be set}'
       TZ: UTC
-    image: 'clickhouse/clickhouse-server:latest'
+    healthcheck:
+      interval: 30s
+      retries: 3
+      start_interval: 1s
+      start_period: 40s
+      test:
+        - CMD
+        - wget
+        - -qO
+        - /dev/null
+        - http://127.0.0.1:8123/ping
+      timeout: 10s
+    image: 'clickhouse/clickhouse-server:26.8'
     logging:
       driver: json-file
       options:
@@ -23,6 +35,8 @@ services:
     restart: always
     secrets:
       - CLICKHOUSE_MAIN_PASSWORD
+    security_opt:
+      - no-new-privileges:true
     stop_grace_period: 1m
     ulimits:
       nofile:
@@ -31,5 +45,5 @@ services:
     volumes:
       - '${CLICKHOUSE_MAIN_BACKUPS_PATH:?must be set}:/mnt/backups'
       - '${CLICKHOUSE_MAIN_FILES_PATH:?must be set}:/var/lib/clickhouse'
-      - '${CLICKHOUSE_MAIN_LOGS_PATH:?must be set}:/var/log/clickhouse-server'
       - './etc/backups.xml:/etc/clickhouse-server/config.d/backups.xml:ro'
+      - './etc/server.yaml:/etc/clickhouse-server/config.d/server.yaml:ro'
