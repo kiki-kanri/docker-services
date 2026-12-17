@@ -16,7 +16,7 @@ try {
             members: [
                 {
                     _id: 0,
-                    host: 'mongodb-main:27017',
+                    host: process.env.MONGODB_REPLICA_SET_HOST,
                 },
             ],
         },
