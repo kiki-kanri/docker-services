@@ -16,6 +16,7 @@ CUSTOM_FILE_PERMISSIONS=(
 # Paths relative to this script; a directory excludes its entire subtree. Git-ignored paths are always excluded.
 CUSTOM_IGNORED_PATHS=(
     # 'shared-data/'
+    'stacks/'
 )
 
 # Functions
