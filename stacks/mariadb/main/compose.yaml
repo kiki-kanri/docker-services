@@ -6,8 +6,22 @@ services:
   mariadb-main:
     container_name: mariadb-main
     environment:
+      # Runs mariadb-upgrade after a major version change and creates the healthcheck user on data directories that
+      # predate it.
+      MARIADB_AUTO_UPGRADE: '1'
       MARIADB_ROOT_PASSWORD_FILE: /run/secrets/MARIADB_MAIN_ROOT_PASSWORD
       TZ: '${MARIADB_MAIN_TZ:?must be set}'
+    healthcheck:
+      interval: 30s
+      retries: 3
+      start_interval: 1s
+      start_period: 40s
+      test:
+        - CMD
+        - healthcheck.sh
+        - --connect
+        - --innodb_initialized
+      timeout: 10s
     image: 'mariadb:13'
     logging:
       driver: json-file
@@ -19,6 +33,8 @@ services:
     restart: always
     secrets:
       - MARIADB_MAIN_ROOT_PASSWORD
+    security_opt:
+      - no-new-privileges:true
     stop_grace_period: 2m
     volumes:
       - '${MARIADB_MAIN_BACKUPS_PATH:?must be set}:/mnt/backups'
