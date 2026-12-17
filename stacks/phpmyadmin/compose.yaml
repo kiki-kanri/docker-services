@@ -6,6 +6,7 @@ services:
       PMA_ARBITRARY: '1'
       PMA_HOST: mariadb-main
       TZ: UTC
+      UPLOAD_LIMIT: 128M
     image: 'phpmyadmin:5-apache'
     logging:
       driver: json-file
@@ -15,3 +16,5 @@ services:
     ports:
       - '${PHPMYADMIN_EXPOSE_HOST:?must be set}:${PHPMYADMIN_EXPOSE_PORT:?must be set}:80'
     restart: always
+    security_opt:
+      - no-new-privileges:true
