@@ -18,5 +18,6 @@ services:
     security_opt:
       - no-new-privileges:true
     volumes:
-      - '${REGISTRY_FILES_PATH:?must be set}:/var/lib/registry'
       - './auth:/auth:ro'
+
+      - '${REGISTRY_FILES_PATH:?must be set}:/var/lib/registry'

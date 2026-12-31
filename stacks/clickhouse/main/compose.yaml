@@ -43,7 +43,8 @@ services:
         hard: 262144
         soft: 262144
     volumes:
-      - '${CLICKHOUSE_MAIN_BACKUPS_PATH:?must be set}:/mnt/backups'
-      - '${CLICKHOUSE_MAIN_FILES_PATH:?must be set}:/var/lib/clickhouse'
       - './etc/backups.xml:/etc/clickhouse-server/config.d/backups.xml:ro'
       - './etc/server.yaml:/etc/clickhouse-server/config.d/server.yaml:ro'
+
+      - '${CLICKHOUSE_MAIN_BACKUPS_PATH:?must be set}:/mnt/backups'
+      - '${CLICKHOUSE_MAIN_FILES_PATH:?must be set}:/var/lib/clickhouse'

@@ -37,6 +37,7 @@ services:
       - no-new-privileges:true
     stop_grace_period: 2m
     volumes:
+      - './etc:/etc/mysql/conf.d:ro'
+
       - '${MARIADB_MAIN_BACKUPS_PATH:?must be set}:/mnt/backups'
       - '${MARIADB_MAIN_FILES_PATH:?must be set}:/var/lib/mysql'
-      - './etc:/etc/mysql/conf.d:ro'
