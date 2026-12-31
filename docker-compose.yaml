@@ -4,9 +4,6 @@ include:
   # ClickHouse
   - ./stacks/clickhouse/main/compose.yaml
 
-  # Dragonfly
-  - ./stacks/dragonfly/main/compose.yaml
-
   # GitLab
   - ./stacks/gitlab/compose.yaml
   - ./stacks/gitlab/runner/compose.yaml
@@ -21,6 +18,9 @@ include:
   # PostgreSQL
   - ./stacks/postgres/main/compose.yaml
   - ./stacks/pgadmin/compose.yaml
+
+  # Valkey
+  - ./stacks/valkey/main/compose.yaml
 
   # Others
   - ./stacks/portainer/compose.yaml
