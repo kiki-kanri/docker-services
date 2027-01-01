@@ -1,5 +1,7 @@
 services:
   verdaccio:
+    cap_drop:
+      - ALL
     container_name: verdaccio
     image: verdaccio/verdaccio
     logging:
@@ -10,6 +12,8 @@ services:
     ports:
       - '${VERDACCIO_EXPOSE_HOST:?must be set}:${VERDACCIO_EXPOSE_PORT:?must be set}:4873'
     restart: always
+    security_opt:
+      - no-new-privileges:true
     volumes:
       - 'verdaccio-conf:/verdaccio/conf'
       - 'verdaccio-plugins:/verdaccio/plugins'
